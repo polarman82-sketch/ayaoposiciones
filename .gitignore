@@ -26,3 +26,9 @@ npm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# uploaded content (admin uploads)
+/public/uploads/temas/*
+/public/uploads/resumenes/*
+/public/uploads/podcasts/*
+!public/uploads/*/.gitkeep
