@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import AuthGuard from "@/components/AuthGuard";
-import { FileText, ChevronDown, ChevronUp } from "lucide-react";
-import { resumenes, temas } from "@/data/content";
+import { FileText, ChevronDown, ChevronUp, Download } from "lucide-react";
+import { useContent } from "@/hooks/useContent";
 
 export default function ResumenesPage() {
+  const { resumenes, temas } = useContent();
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const toggleExpand = (id: string) => {

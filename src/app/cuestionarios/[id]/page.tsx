@@ -12,11 +12,12 @@ import {
   Trophy,
   AlertCircle,
 } from "lucide-react";
-import { cuestionarios } from "@/data/content";
+import { useContent } from "@/hooks/useContent";
 
 export default function QuizPage() {
   const params = useParams();
   const router = useRouter();
+  const { cuestionarios } = useContent();
   const quiz = cuestionarios.find((q) => q.id === params.id);
 
   const [currentQuestion, setCurrentQuestion] = useState(0);

@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
-import { LogOut, GraduationCap } from "lucide-react";
+import { LogOut, GraduationCap, Shield } from "lucide-react";
 
 export default function Header() {
-  const { user, logout } = useAuth();
+  const { user, isAdmin, logout } = useAuth();
 
   return (
     <header className="sticky top-0 bg-white/80 backdrop-blur-lg border-b border-slate-100 z-40 safe-top">
@@ -22,6 +23,15 @@ export default function Header() {
 
         {user && (
           <div className="flex items-center gap-3">
+            {isAdmin && (
+              <Link
+                href="/admin"
+                className="w-9 h-9 flex items-center justify-center rounded-xl bg-primary-50 text-primary-600 hover:bg-primary-100 transition-colors"
+                title="Panel de administración"
+              >
+                <Shield size={18} />
+              </Link>
+            )}
             <span className="text-sm text-slate-500 hidden sm:block">
               {user.name}
             </span>

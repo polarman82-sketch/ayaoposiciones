@@ -6,11 +6,16 @@ interface User {
   id: string;
   name: string;
   email: string;
+  isAdmin: boolean;
 }
+
+const ADMIN_EMAIL = "admin@aya.com";
+const ADMIN_PASSWORD = "admin123";
 
 interface AuthContextType {
   user: User | null;
   isLoading: boolean;
+  isAdmin: boolean;
   login: (email: string, password: string) => Promise<boolean>;
   logout: () => void;
 }
@@ -33,10 +38,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // TODO: Conectar con backend real de autenticación
     // Por ahora, login simulado para desarrollo
     if (email && password) {
+      const isAdminUser = email.toLowerCase() === ADMIN_EMAIL && password === ADMIN_PASSWORD;
       const mockUser: User = {
-        id: "1",
-        name: email.split("@")[0],
+        id: isAdminUser ? "admin" : "1",
+        name: isAdminUser ? "Administrador" : email.split("@")[0],
         email,
+        isAdmin: isAdminUser,
       };
       setUser(mockUser);
       localStorage.setItem("aya-user", JSON.stringify(mockUser));
@@ -51,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, logout }}>
+    <AuthContext.Provider value={{ user, isLoading, isAdmin: user?.isAdmin || false, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

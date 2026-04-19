@@ -3,9 +3,11 @@
 import Link from "next/link";
 import AuthGuard from "@/components/AuthGuard";
 import { ClipboardList, ChevronRight, Clock, HelpCircle } from "lucide-react";
-import { cuestionarios } from "@/data/content";
+import { useContent } from "@/hooks/useContent";
 
 export default function CuestionariosPage() {
+  const { cuestionarios } = useContent();
+
   return (
     <AuthGuard>
       <div className="page-container">

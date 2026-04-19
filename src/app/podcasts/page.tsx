@@ -2,9 +2,11 @@
 
 import AuthGuard from "@/components/AuthGuard";
 import { Headphones, Play, Clock, Calendar } from "lucide-react";
-import { podcasts } from "@/data/content";
+import { useContent } from "@/hooks/useContent";
 
 export default function PodcastsPage() {
+  const { podcasts } = useContent();
+
   return (
     <AuthGuard>
       <div className="page-container">
@@ -52,24 +54,36 @@ export default function PodcastsPage() {
                 </div>
               </div>
 
-              {/* Placeholder del reproductor */}
+              {/* Reproductor */}
               <div className="mt-3 bg-purple-50 rounded-xl p-3">
-                <div className="flex items-center gap-3">
-                  <button className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center flex-shrink-0 hover:bg-purple-700 transition-colors">
-                    <Play size={16} className="text-white ml-0.5" />
-                  </button>
-                  <div className="flex-1">
-                    <div className="h-1.5 bg-purple-200 rounded-full">
-                      <div className="h-1.5 bg-purple-600 rounded-full w-0" />
+                {podcast.audioUrl ? (
+                  <audio
+                    controls
+                    className="w-full h-10"
+                    src={podcast.audioUrl}
+                  >
+                    Tu navegador no soporta audio.
+                  </audio>
+                ) : (
+                  <>
+                    <div className="flex items-center gap-3">
+                      <button className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center flex-shrink-0 hover:bg-purple-700 transition-colors">
+                        <Play size={16} className="text-white ml-0.5" />
+                      </button>
+                      <div className="flex-1">
+                        <div className="h-1.5 bg-purple-200 rounded-full">
+                          <div className="h-1.5 bg-purple-600 rounded-full w-0" />
+                        </div>
+                      </div>
+                      <span className="text-xs text-purple-600 font-medium">
+                        {podcast.duracion}
+                      </span>
                     </div>
-                  </div>
-                  <span className="text-xs text-purple-600 font-medium">
-                    {podcast.duracion}
-                  </span>
-                </div>
-                <p className="text-xs text-purple-500 text-center mt-2">
-                  Audio disponible próximamente
-                </p>
+                    <p className="text-xs text-purple-500 text-center mt-2">
+                      Audio disponible próximamente
+                    </p>
+                  </>
+                )}
               </div>
             </div>
           ))}

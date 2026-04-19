@@ -3,9 +3,11 @@
 import Link from "next/link";
 import AuthGuard from "@/components/AuthGuard";
 import { BookOpen, ChevronRight } from "lucide-react";
-import { temas } from "@/data/content";
+import { useContent } from "@/hooks/useContent";
 
 export default function TemasPage() {
+  const { temas } = useContent();
+
   return (
     <AuthGuard>
       <div className="page-container">

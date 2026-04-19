@@ -2,12 +2,13 @@
 
 import { useParams, useRouter } from "next/navigation";
 import AuthGuard from "@/components/AuthGuard";
-import { ArrowLeft, BookOpen } from "lucide-react";
-import { temas } from "@/data/content";
+import { ArrowLeft, BookOpen, Download } from "lucide-react";
+import { useContent } from "@/hooks/useContent";
 
 export default function TemaDetailPage() {
   const params = useParams();
   const router = useRouter();
+  const { temas } = useContent();
   const tema = temas.find((t) => t.id === params.id);
 
   if (!tema) {
@@ -52,6 +53,18 @@ export default function TemaDetailPage() {
             <p className="text-sm text-slate-500">{tema.descripcion}</p>
           </div>
         </div>
+
+        {/* Descargar PDF si existe */}
+        {(tema as any).pdfUrl && (
+          <a
+            href={(tema as any).pdfUrl}
+            download
+            className="card mb-4 flex items-center gap-3 text-blue-600 hover:text-blue-700"
+          >
+            <Download size={20} />
+            <span className="text-sm font-medium">Descargar PDF original</span>
+          </a>
+        )}
 
         {/* Contenido */}
         <div className="card">
